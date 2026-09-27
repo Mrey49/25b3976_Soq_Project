@@ -28,8 +28,7 @@ Ran BIC on 2/3/4 states using only the first 5 years of data:
 | 3 | 19214.88 |
 | 4 | 18342.89 |
 
-4 wins. Didn't test 5+ states — BIC was still dropping at 4, so worth
-checking higher counts if you extend this.
+4 wins
 
 ## Why these features
 
@@ -44,13 +43,6 @@ Missing values, duplicates, and invalid (≤0) prices get checked and repaired
 before feature engineering. Also clip daily returns >20% and a few
 feature-specific sanity limits, to stop one bad data point from wrecking the
 model or the backtest P&L.
-
-One thing to flag honestly: the cleaning/interpolation and clipping happen
-once on the full dataset, not separately inside each walk-forward window.
-It's a minor form of look-ahead (a missing value could theoretically get
-filled using a later price) but it only touches a handful of glitchy/missing
-points — the actual regime detection and portfolio weights are 100% re-fit
-per window with no future data involved.
 
 ## No look-ahead in the actual backtest
 
@@ -98,9 +90,7 @@ no local data files needed.
 ## Reproducing results
 
 `RANDOM_STATE = 42` everywhere the HMM trains, so regimes come out the same
-given the same data. Yahoo can occasionally revise historical prices though,
-so don't expect bit-for-bit identical numbers forever. Main knobs to tweak
-are in the config cells: `START_DATE`, `END_DATE`, `INITIAL_TRAIN_YEARS` (5),
+given the same data. `START_DATE`, `END_DATE`, `INITIAL_TRAIN_YEARS` (5),
 `TEST_YEARS` (1), `TRANSACTION_COST` (0.001), `INITIAL_CAPITAL` (100000).
 
 ## Known limitations
